@@ -29,6 +29,26 @@ export interface StartupIdea {
   idea_date: string;
   /** Number of raw signals merged into this idea */
   signal_count: number;
+  /**
+     * Estimated revenue potential (e.g. "$5K-50K MRR")
+     * @nullable
+     */
+  revenue_potential: string | null;
+  /**
+     * Estimated build time (e.g. "4-6 weeks MVP")
+     * @nullable
+     */
+  build_time: string | null;
+  /**
+     * Ideal first customer description
+     * @nullable
+     */
+  target_customer: string | null;
+  /**
+     * Concrete approach to building this idea
+     * @nullable
+     */
+  build_angle: string | null;
   /** Whether this idea is saved to dashboard */
   is_saved: boolean;
   /**

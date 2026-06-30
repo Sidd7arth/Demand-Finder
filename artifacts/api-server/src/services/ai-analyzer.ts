@@ -16,6 +16,10 @@ interface AnalyzedIdea {
   hasCompetitors: boolean;
   competitorStartups: Array<{ name: string; url: string; status: "active" | "dead" | "unknown"; description: string | null }>;
   tags: string[];
+  revenuePotential: string;
+  buildTime: string;
+  targetCustomer: string;
+  buildAngle: string;
   sourceIndices: number[];
 }
 
@@ -37,6 +41,7 @@ Your task:
 2. Group similar signals together (do not create duplicate ideas)
 3. For each idea, check if well-known startups already solve it
 4. Score each opportunity
+5. Estimate revenue potential, build time, target customer, and suggest a concrete build angle
 
 Return ONLY valid JSON, no markdown, no explanation:
 {
@@ -54,6 +59,10 @@ Return ONLY valid JSON, no markdown, no explanation:
         {"name": "CompanyName", "url": "https://...", "status": "active|dead|unknown", "description": "one line"}
       ],
       "tags": ["tag1", "tag2", "tag3"],
+      "revenuePotential": "$X-YK MRR",
+      "buildTime": "X-Y weeks MVP",
+      "targetCustomer": "Short description of ideal first customer",
+      "buildAngle": "1-2 sentence concrete description of how to approach building this — tech stack hint, distribution channel, or go-to-market angle",
       "sourceIndices": [0, 3, 7]
     }
   ]
@@ -65,6 +74,10 @@ Scoring guide:
 - searchVolumeEstimate: Realistic monthly Google searches for the core problem
 - audienceSizeEstimate: Number of people who face this problem globally
 - hasCompetitors: true only if you know of active startups solving this EXACT problem
+- revenuePotential: e.g. "$2K-10K MRR", "$50K-200K MRR", "$1M+ ARR" — be realistic based on audience and pricing
+- buildTime: e.g. "2-3 weeks MVP", "4-6 weeks MVP", "2-3 months" — solo founder realistic timeline
+- targetCustomer: e.g. "SMB founders", "Freelance designers", "Enterprise DevOps teams"
+- buildAngle: Concrete approach — e.g. "Build a Notion plugin + standalone SaaS. Launch on indie hackers. Charge $29/mo."
 - Put competitor-free ideas (hasCompetitors: false) at the start of the array`;
 
   try {
@@ -106,6 +119,10 @@ Scoring guide:
         hasCompetitors: idea.hasCompetitors ?? false,
         competitorStartups: idea.competitorStartups ?? [],
         tags: idea.tags ?? [],
+        revenuePotential: idea.revenuePotential ?? "$5K-50K MRR",
+        buildTime: idea.buildTime ?? "4-6 weeks MVP",
+        targetCustomer: idea.targetCustomer ?? "Early-stage founders",
+        buildAngle: idea.buildAngle ?? "",
         ideaDate: date,
         signalCount: usedSignals.length || 1,
         sources,

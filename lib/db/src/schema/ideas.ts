@@ -17,6 +17,10 @@ export const startupIdeasTable = pgTable("startup_ideas", {
   tags: jsonb("tags").notNull().default([]),
   ideaDate: date("idea_date").notNull(),
   signalCount: integer("signal_count").notNull().default(1),
+  revenuePotential: text("revenue_potential").default("Unknown"),
+  buildTime: text("build_time").default("1-2 months"),
+  targetCustomer: text("target_customer").default("Founders"),
+  buildAngle: text("build_angle").default(""),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 

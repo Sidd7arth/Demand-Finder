@@ -326,6 +326,18 @@ components:
         signal_count:
           type: integer
           description: Number of raw signals merged into this idea
+        revenue_potential:
+          type: ["string", "null"]
+          description: Estimated revenue potential (e.g. "$5K-50K MRR")
+        build_time:
+          type: ["string", "null"]
+          description: Estimated build time (e.g. "4-6 weeks MVP")
+        target_customer:
+          type: ["string", "null"]
+          description: Ideal first customer description
+        build_angle:
+          type: ["string", "null"]
+          description: Concrete approach to building this idea
         is_saved:
           type: boolean
           description: Whether this idea is saved to dashboard
@@ -349,6 +361,10 @@ components:
         - tags
         - idea_date
         - signal_count
+        - revenue_potential
+        - build_time
+        - target_customer
+        - build_angle
         - is_saved
         - saved_idea_id
         - created_at
