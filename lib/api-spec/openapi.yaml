@@ -3,13 +3,22 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: IdeaFlow - Startup Idea Discovery API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: ideas
+    description: Startup idea discovery
+  - name: dashboard
+    description: Personal dashboard for saved ideas
+  - name: scrape
+    description: Scraping job management
+  - name: stats
+    description: Aggregate stats
+
 paths:
   /healthz:
     get:
@@ -24,6 +33,210 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /ideas:
+    get:
+      operationId: listIdeas
+      tags: [ideas]
+      summary: List startup ideas
+      description: Returns paginated startup ideas, newest first. Filter by date to get today's ideas.
+      parameters:
+        - name: date
+          in: query
+          schema:
+            type: string
+            description: ISO date string (YYYY-MM-DD) to filter ideas
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [demand, competition, search_volume, newest]
+            default: demand
+        - name: competitor_free
+          in: query
+          schema:
+            type: boolean
+            description: If true, only return ideas with no known competitors
+      responses:
+        "200":
+          description: List of startup ideas
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IdeaList"
+
+  /ideas/{id}:
+    get:
+      operationId: getIdea
+      tags: [ideas]
+      summary: Get a specific startup idea
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Startup idea detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StartupIdea"
+        "404":
+          description: Not found
+
+  /ideas/today:
+    get:
+      operationId: getTodayIdeas
+      tags: [ideas]
+      summary: Get today's top startup ideas
+      description: Returns the top 5 ideas for today (6AM IST delivery), competitor-free first
+      responses:
+        "200":
+          description: Today's ideas
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IdeaList"
+
+  /ideas/dates:
+    get:
+      operationId: getIdeaDates
+      tags: [ideas]
+      summary: Get all dates that have ideas
+      description: Returns a list of dates (YYYY-MM-DD) that have at least one idea
+      responses:
+        "200":
+          description: List of dates
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DateList"
+
+  /dashboard:
+    get:
+      operationId: listSavedIdeas
+      tags: [dashboard]
+      summary: Get Siddharth's saved ideas
+      responses:
+        "200":
+          description: List of saved ideas with progress
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SavedIdeaList"
+    post:
+      operationId: saveIdea
+      tags: [dashboard]
+      summary: Save an idea to the dashboard
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SavedIdeaInput"
+      responses:
+        "201":
+          description: Idea saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SavedIdea"
+
+  /dashboard/{id}:
+    patch:
+      operationId: updateSavedIdea
+      tags: [dashboard]
+      summary: Update saved idea notes and progress
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SavedIdeaUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SavedIdea"
+    delete:
+      operationId: deleteSavedIdea
+      tags: [dashboard]
+      summary: Remove an idea from the dashboard
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /scrape/trigger:
+    post:
+      operationId: triggerScrape
+      tags: [scrape]
+      summary: Manually trigger a scrape run
+      responses:
+        "200":
+          description: Scrape job started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ScrapeJob"
+
+  /scrape/jobs:
+    get:
+      operationId: listScrapeJobs
+      tags: [scrape]
+      summary: Get scrape job history
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+      responses:
+        "200":
+          description: Scrape job history
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ScrapeJobList"
+
+  /stats:
+    get:
+      operationId: getStats
+      tags: [stats]
+      summary: Get overall platform stats
+      responses:
+        "200":
+          description: Platform stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Stats"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +247,273 @@ components:
       required:
         - status
 
+    IdeaSource:
+      type: object
+      properties:
+        url:
+          type: string
+        platform:
+          type: string
+          enum: [reddit, twitter, product_hunt, google_trends, web]
+        title:
+          type: string
+        snippet:
+          type: string
+        engagement:
+          type: ["integer", "null"]
+      required:
+        - url
+        - platform
+        - title
+
+    CompetitorStartup:
+      type: object
+      properties:
+        name:
+          type: string
+        url:
+          type: string
+        status:
+          type: string
+          enum: [active, dead, unknown]
+        description:
+          type: ["string", "null"]
+      required:
+        - name
+        - url
+        - status
+
+    StartupIdea:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        problem:
+          type: string
+        solution:
+          type: string
+        demand_score:
+          type: integer
+          description: 0-100 demand signal strength
+        competition_score:
+          type: integer
+          description: 0-100 competition level (lower = better opportunity)
+        search_volume_estimate:
+          type: integer
+          description: Estimated monthly searches
+        audience_size_estimate:
+          type: integer
+          description: Estimated audience size
+        sources:
+          type: array
+          items:
+            $ref: "#/components/schemas/IdeaSource"
+        competitor_startups:
+          type: array
+          items:
+            $ref: "#/components/schemas/CompetitorStartup"
+        has_competitors:
+          type: boolean
+        tags:
+          type: array
+          items:
+            type: string
+        idea_date:
+          type: string
+          description: YYYY-MM-DD date this idea belongs to
+        signal_count:
+          type: integer
+          description: Number of raw signals merged into this idea
+        is_saved:
+          type: boolean
+          description: Whether this idea is saved to dashboard
+        saved_idea_id:
+          type: ["integer", "null"]
+          description: Dashboard saved idea ID if saved
+        created_at:
+          type: string
+      required:
+        - id
+        - title
+        - problem
+        - solution
+        - demand_score
+        - competition_score
+        - search_volume_estimate
+        - audience_size_estimate
+        - sources
+        - competitor_startups
+        - has_competitors
+        - tags
+        - idea_date
+        - signal_count
+        - is_saved
+        - saved_idea_id
+        - created_at
+
+    IdeaList:
+      type: object
+      properties:
+        ideas:
+          type: array
+          items:
+            $ref: "#/components/schemas/StartupIdea"
+        total:
+          type: integer
+      required:
+        - ideas
+        - total
+
+    DateList:
+      type: object
+      properties:
+        dates:
+          type: array
+          items:
+            type: string
+      required:
+        - dates
+
+    SavedIdea:
+      type: object
+      properties:
+        id:
+          type: integer
+        idea_id:
+          type: integer
+        notes:
+          type: ["string", "null"]
+        progress_status:
+          type: string
+          enum: [exploring, validating, building, launched, dropped]
+        priority:
+          type: integer
+          description: 1-5
+        idea:
+          $ref: "#/components/schemas/StartupIdea"
+        created_at:
+          type: string
+        updated_at:
+          type: string
+      required:
+        - id
+        - idea_id
+        - notes
+        - progress_status
+        - priority
+        - idea
+        - created_at
+        - updated_at
+
+    SavedIdeaList:
+      type: object
+      properties:
+        saved_ideas:
+          type: array
+          items:
+            $ref: "#/components/schemas/SavedIdea"
+        total:
+          type: integer
+      required:
+        - saved_ideas
+        - total
+
+    SavedIdeaInput:
+      type: object
+      properties:
+        idea_id:
+          type: integer
+        notes:
+          type: string
+        progress_status:
+          type: string
+          enum: [exploring, validating, building, launched, dropped]
+        priority:
+          type: integer
+          minimum: 1
+          maximum: 5
+      required:
+        - idea_id
+
+    SavedIdeaUpdate:
+      type: object
+      properties:
+        notes:
+          type: string
+        progress_status:
+          type: string
+          enum: [exploring, validating, building, launched, dropped]
+        priority:
+          type: integer
+          minimum: 1
+          maximum: 5
+
+    ScrapeJob:
+      type: object
+      properties:
+        id:
+          type: integer
+        status:
+          type: string
+          enum: [running, completed, failed]
+        started_at:
+          type: string
+        completed_at:
+          type: ["string", "null"]
+        ideas_found:
+          type: ["integer", "null"]
+        signals_collected:
+          type: ["integer", "null"]
+        error_message:
+          type: ["string", "null"]
+      required:
+        - id
+        - status
+        - started_at
+        - completed_at
+        - ideas_found
+        - signals_collected
+        - error_message
+
+    ScrapeJobList:
+      type: object
+      properties:
+        jobs:
+          type: array
+          items:
+            $ref: "#/components/schemas/ScrapeJob"
+      required:
+        - jobs
+
+    Stats:
+      type: object
+      properties:
+        total_ideas:
+          type: integer
+        total_ideas_today:
+          type: integer
+        competitor_free_ideas:
+          type: integer
+        total_signals:
+          type: integer
+        total_saved:
+          type: integer
+        last_scrape:
+          type: ["string", "null"]
+        next_scrape:
+          type: ["string", "null"]
+        platforms_scraped:
+          type: array
+          items:
+            type: string
+      required:
+        - total_ideas
+        - total_ideas_today
+        - competitor_free_ideas
+        - total_signals
+        - total_saved
+        - last_scrape
+        - next_scrape
+        - platforms_scraped
