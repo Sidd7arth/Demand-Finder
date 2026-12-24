@@ -9,13 +9,13 @@ const SORT_OPTIONS = [
   { value: "demand", label: "Top Demand" },
   { value: "competition", label: "Least Competition" },
   { value: "search_volume", label: "Search Volume" },
-  { value: "date", label: "Newest" },
+  { value: "newest", label: "Newest" },
 ] as const;
 
 export default function IdeasPage() {
   const [selectedDate, setSelectedDate] = useState<string | undefined>(undefined);
   const [competitorFree, setCompetitorFree] = useState(false);
-  const [sort, setSort] = useState("demand");
+  const [sort, setSort] = useState<(typeof SORT_OPTIONS)[number]["value"]>("demand");
   const [page, setPage] = useState(0);
   const limit = 10;
 
@@ -23,7 +23,7 @@ export default function IdeasPage() {
   const { data, isLoading } = useListIdeas({
     date: selectedDate,
     competitor_free: competitorFree || undefined,
-    sort: sort as "demand" | "competition" | "search_volume" | "date",
+    sort,
     limit,
     offset: page * limit,
   });
@@ -107,17 +107,7 @@ export default function IdeasPage() {
               <IdeaCard
                 key={idea.id}
                 showDate
-                idea={{
-                  ...idea,
-                  sources: (idea.sources as { url: string; platform: string; title: string; snippet?: string; engagement: number }[]) ?? [],
-                  tags: (idea.tags as string[]) ?? [],
-                  revenuePotential: idea.revenuePotential as string | null,
-                  buildTime: idea.buildTime as string | null,
-                  targetCustomer: idea.targetCustomer as string | null,
-                  buildAngle: idea.buildAngle as string | null,
-                  isSaved: idea.isSaved ?? false,
-                  savedIdeaId: idea.savedIdeaId ?? null,
-                }}
+                idea={idea}
               />
             ))}
           </div>

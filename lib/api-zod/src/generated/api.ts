@@ -39,10 +39,10 @@ export const ListIdeasResponse = zod.object({
   "title": zod.string(),
   "problem": zod.string(),
   "solution": zod.string(),
-  "demand_score": zod.number().describe('0-100 demand signal strength'),
-  "competition_score": zod.number().describe('0-100 competition level (lower = better opportunity)'),
-  "search_volume_estimate": zod.number().describe('Estimated monthly searches'),
-  "audience_size_estimate": zod.number().describe('Estimated audience size'),
+  "demandScore": zod.number().describe('0-100 demand signal strength'),
+  "competitionScore": zod.number().describe('0-100 competition level (lower = better opportunity)'),
+  "searchVolumeEstimate": zod.number().describe('Estimated monthly searches'),
+  "audienceSizeEstimate": zod.number().describe('Estimated audience size'),
   "sources": zod.array(zod.object({
   "url": zod.string(),
   "platform": zod.enum(['reddit', 'twitter', 'product_hunt', 'google_trends', 'web']),
@@ -50,23 +50,23 @@ export const ListIdeasResponse = zod.object({
   "snippet": zod.string().optional(),
   "engagement": zod.number().nullish()
 })),
-  "competitor_startups": zod.array(zod.object({
+  "competitorStartups": zod.array(zod.object({
   "name": zod.string(),
   "url": zod.string(),
   "status": zod.enum(['active', 'dead', 'unknown']),
   "description": zod.string().nullish()
 })),
-  "has_competitors": zod.boolean(),
+  "hasCompetitors": zod.boolean(),
   "tags": zod.array(zod.string()),
-  "idea_date": zod.string().describe('YYYY-MM-DD date this idea belongs to'),
-  "signal_count": zod.number().describe('Number of raw signals merged into this idea'),
-  "revenue_potential": zod.string().nullable().describe('Estimated revenue potential (e.g. \"$5K-50K MRR\")'),
-  "build_time": zod.string().nullable().describe('Estimated build time (e.g. \"4-6 weeks MVP\")'),
-  "target_customer": zod.string().nullable().describe('Ideal first customer description'),
-  "build_angle": zod.string().nullable().describe('Concrete approach to building this idea'),
-  "is_saved": zod.boolean().describe('Whether this idea is saved to dashboard'),
-  "saved_idea_id": zod.number().nullable().describe('Dashboard saved idea ID if saved'),
-  "created_at": zod.string()
+  "ideaDate": zod.string().describe('YYYY-MM-DD date this idea belongs to'),
+  "signalCount": zod.number().describe('Number of raw signals merged into this idea'),
+  "revenuePotential": zod.string().nullable().describe('Estimated revenue potential (e.g. \"$5K-50K MRR\")'),
+  "buildTime": zod.string().nullable().describe('Estimated build time (e.g. \"4-6 weeks MVP\")'),
+  "targetCustomer": zod.string().nullable().describe('Ideal first customer description'),
+  "buildAngle": zod.string().nullable().describe('Concrete approach to building this idea'),
+  "isSaved": zod.boolean().describe('Whether this idea is saved to dashboard'),
+  "savedIdeaId": zod.number().nullable().describe('Dashboard saved idea ID if saved'),
+  "createdAt": zod.string()
 })),
   "total": zod.number()
 })
@@ -84,10 +84,10 @@ export const GetIdeaResponse = zod.object({
   "title": zod.string(),
   "problem": zod.string(),
   "solution": zod.string(),
-  "demand_score": zod.number().describe('0-100 demand signal strength'),
-  "competition_score": zod.number().describe('0-100 competition level (lower = better opportunity)'),
-  "search_volume_estimate": zod.number().describe('Estimated monthly searches'),
-  "audience_size_estimate": zod.number().describe('Estimated audience size'),
+  "demandScore": zod.number().describe('0-100 demand signal strength'),
+  "competitionScore": zod.number().describe('0-100 competition level (lower = better opportunity)'),
+  "searchVolumeEstimate": zod.number().describe('Estimated monthly searches'),
+  "audienceSizeEstimate": zod.number().describe('Estimated audience size'),
   "sources": zod.array(zod.object({
   "url": zod.string(),
   "platform": zod.enum(['reddit', 'twitter', 'product_hunt', 'google_trends', 'web']),
@@ -95,23 +95,23 @@ export const GetIdeaResponse = zod.object({
   "snippet": zod.string().optional(),
   "engagement": zod.number().nullish()
 })),
-  "competitor_startups": zod.array(zod.object({
+  "competitorStartups": zod.array(zod.object({
   "name": zod.string(),
   "url": zod.string(),
   "status": zod.enum(['active', 'dead', 'unknown']),
   "description": zod.string().nullish()
 })),
-  "has_competitors": zod.boolean(),
+  "hasCompetitors": zod.boolean(),
   "tags": zod.array(zod.string()),
-  "idea_date": zod.string().describe('YYYY-MM-DD date this idea belongs to'),
-  "signal_count": zod.number().describe('Number of raw signals merged into this idea'),
-  "revenue_potential": zod.string().nullable().describe('Estimated revenue potential (e.g. \"$5K-50K MRR\")'),
-  "build_time": zod.string().nullable().describe('Estimated build time (e.g. \"4-6 weeks MVP\")'),
-  "target_customer": zod.string().nullable().describe('Ideal first customer description'),
-  "build_angle": zod.string().nullable().describe('Concrete approach to building this idea'),
-  "is_saved": zod.boolean().describe('Whether this idea is saved to dashboard'),
-  "saved_idea_id": zod.number().nullable().describe('Dashboard saved idea ID if saved'),
-  "created_at": zod.string()
+  "ideaDate": zod.string().describe('YYYY-MM-DD date this idea belongs to'),
+  "signalCount": zod.number().describe('Number of raw signals merged into this idea'),
+  "revenuePotential": zod.string().nullable().describe('Estimated revenue potential (e.g. \"$5K-50K MRR\")'),
+  "buildTime": zod.string().nullable().describe('Estimated build time (e.g. \"4-6 weeks MVP\")'),
+  "targetCustomer": zod.string().nullable().describe('Ideal first customer description'),
+  "buildAngle": zod.string().nullable().describe('Concrete approach to building this idea'),
+  "isSaved": zod.boolean().describe('Whether this idea is saved to dashboard'),
+  "savedIdeaId": zod.number().nullable().describe('Dashboard saved idea ID if saved'),
+  "createdAt": zod.string()
 })
 
 
@@ -125,10 +125,10 @@ export const GetTodayIdeasResponse = zod.object({
   "title": zod.string(),
   "problem": zod.string(),
   "solution": zod.string(),
-  "demand_score": zod.number().describe('0-100 demand signal strength'),
-  "competition_score": zod.number().describe('0-100 competition level (lower = better opportunity)'),
-  "search_volume_estimate": zod.number().describe('Estimated monthly searches'),
-  "audience_size_estimate": zod.number().describe('Estimated audience size'),
+  "demandScore": zod.number().describe('0-100 demand signal strength'),
+  "competitionScore": zod.number().describe('0-100 competition level (lower = better opportunity)'),
+  "searchVolumeEstimate": zod.number().describe('Estimated monthly searches'),
+  "audienceSizeEstimate": zod.number().describe('Estimated audience size'),
   "sources": zod.array(zod.object({
   "url": zod.string(),
   "platform": zod.enum(['reddit', 'twitter', 'product_hunt', 'google_trends', 'web']),
@@ -136,23 +136,23 @@ export const GetTodayIdeasResponse = zod.object({
   "snippet": zod.string().optional(),
   "engagement": zod.number().nullish()
 })),
-  "competitor_startups": zod.array(zod.object({
+  "competitorStartups": zod.array(zod.object({
   "name": zod.string(),
   "url": zod.string(),
   "status": zod.enum(['active', 'dead', 'unknown']),
   "description": zod.string().nullish()
 })),
-  "has_competitors": zod.boolean(),
+  "hasCompetitors": zod.boolean(),
   "tags": zod.array(zod.string()),
-  "idea_date": zod.string().describe('YYYY-MM-DD date this idea belongs to'),
-  "signal_count": zod.number().describe('Number of raw signals merged into this idea'),
-  "revenue_potential": zod.string().nullable().describe('Estimated revenue potential (e.g. \"$5K-50K MRR\")'),
-  "build_time": zod.string().nullable().describe('Estimated build time (e.g. \"4-6 weeks MVP\")'),
-  "target_customer": zod.string().nullable().describe('Ideal first customer description'),
-  "build_angle": zod.string().nullable().describe('Concrete approach to building this idea'),
-  "is_saved": zod.boolean().describe('Whether this idea is saved to dashboard'),
-  "saved_idea_id": zod.number().nullable().describe('Dashboard saved idea ID if saved'),
-  "created_at": zod.string()
+  "ideaDate": zod.string().describe('YYYY-MM-DD date this idea belongs to'),
+  "signalCount": zod.number().describe('Number of raw signals merged into this idea'),
+  "revenuePotential": zod.string().nullable().describe('Estimated revenue potential (e.g. \"$5K-50K MRR\")'),
+  "buildTime": zod.string().nullable().describe('Estimated build time (e.g. \"4-6 weeks MVP\")'),
+  "targetCustomer": zod.string().nullable().describe('Ideal first customer description'),
+  "buildAngle": zod.string().nullable().describe('Concrete approach to building this idea'),
+  "isSaved": zod.boolean().describe('Whether this idea is saved to dashboard'),
+  "savedIdeaId": zod.number().nullable().describe('Dashboard saved idea ID if saved'),
+  "createdAt": zod.string()
 })),
   "total": zod.number()
 })
@@ -173,19 +173,19 @@ export const GetIdeaDatesResponse = zod.object({
 export const ListSavedIdeasResponse = zod.object({
   "saved_ideas": zod.array(zod.object({
   "id": zod.number(),
-  "idea_id": zod.number(),
+  "ideaId": zod.number(),
   "notes": zod.string().nullable(),
-  "progress_status": zod.enum(['exploring', 'validating', 'building', 'launched', 'dropped']),
+  "progressStatus": zod.enum(['exploring', 'validating', 'building', 'launched', 'dropped']),
   "priority": zod.number().describe('1-5'),
-  "idea": zod.object({
+  "idea": zod.union([zod.object({
   "id": zod.number(),
   "title": zod.string(),
   "problem": zod.string(),
   "solution": zod.string(),
-  "demand_score": zod.number().describe('0-100 demand signal strength'),
-  "competition_score": zod.number().describe('0-100 competition level (lower = better opportunity)'),
-  "search_volume_estimate": zod.number().describe('Estimated monthly searches'),
-  "audience_size_estimate": zod.number().describe('Estimated audience size'),
+  "demandScore": zod.number().describe('0-100 demand signal strength'),
+  "competitionScore": zod.number().describe('0-100 competition level (lower = better opportunity)'),
+  "searchVolumeEstimate": zod.number().describe('Estimated monthly searches'),
+  "audienceSizeEstimate": zod.number().describe('Estimated audience size'),
   "sources": zod.array(zod.object({
   "url": zod.string(),
   "platform": zod.enum(['reddit', 'twitter', 'product_hunt', 'google_trends', 'web']),
@@ -193,26 +193,26 @@ export const ListSavedIdeasResponse = zod.object({
   "snippet": zod.string().optional(),
   "engagement": zod.number().nullish()
 })),
-  "competitor_startups": zod.array(zod.object({
+  "competitorStartups": zod.array(zod.object({
   "name": zod.string(),
   "url": zod.string(),
   "status": zod.enum(['active', 'dead', 'unknown']),
   "description": zod.string().nullish()
 })),
-  "has_competitors": zod.boolean(),
+  "hasCompetitors": zod.boolean(),
   "tags": zod.array(zod.string()),
-  "idea_date": zod.string().describe('YYYY-MM-DD date this idea belongs to'),
-  "signal_count": zod.number().describe('Number of raw signals merged into this idea'),
-  "revenue_potential": zod.string().nullable().describe('Estimated revenue potential (e.g. \"$5K-50K MRR\")'),
-  "build_time": zod.string().nullable().describe('Estimated build time (e.g. \"4-6 weeks MVP\")'),
-  "target_customer": zod.string().nullable().describe('Ideal first customer description'),
-  "build_angle": zod.string().nullable().describe('Concrete approach to building this idea'),
-  "is_saved": zod.boolean().describe('Whether this idea is saved to dashboard'),
-  "saved_idea_id": zod.number().nullable().describe('Dashboard saved idea ID if saved'),
-  "created_at": zod.string()
-}),
-  "created_at": zod.string(),
-  "updated_at": zod.string()
+  "ideaDate": zod.string().describe('YYYY-MM-DD date this idea belongs to'),
+  "signalCount": zod.number().describe('Number of raw signals merged into this idea'),
+  "revenuePotential": zod.string().nullable().describe('Estimated revenue potential (e.g. \"$5K-50K MRR\")'),
+  "buildTime": zod.string().nullable().describe('Estimated build time (e.g. \"4-6 weeks MVP\")'),
+  "targetCustomer": zod.string().nullable().describe('Ideal first customer description'),
+  "buildAngle": zod.string().nullable().describe('Concrete approach to building this idea'),
+  "isSaved": zod.boolean().describe('Whether this idea is saved to dashboard'),
+  "savedIdeaId": zod.number().nullable().describe('Dashboard saved idea ID if saved'),
+  "createdAt": zod.string()
+}),zod.null()]),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string()
 })),
   "total": zod.number()
 })
@@ -234,19 +234,19 @@ export const SaveIdeaBody = zod.object({
 
 export const SaveIdeaResponse = zod.object({
   "id": zod.number(),
-  "idea_id": zod.number(),
+  "ideaId": zod.number(),
   "notes": zod.string().nullable(),
-  "progress_status": zod.enum(['exploring', 'validating', 'building', 'launched', 'dropped']),
+  "progressStatus": zod.enum(['exploring', 'validating', 'building', 'launched', 'dropped']),
   "priority": zod.number().describe('1-5'),
-  "idea": zod.object({
+  "idea": zod.union([zod.object({
   "id": zod.number(),
   "title": zod.string(),
   "problem": zod.string(),
   "solution": zod.string(),
-  "demand_score": zod.number().describe('0-100 demand signal strength'),
-  "competition_score": zod.number().describe('0-100 competition level (lower = better opportunity)'),
-  "search_volume_estimate": zod.number().describe('Estimated monthly searches'),
-  "audience_size_estimate": zod.number().describe('Estimated audience size'),
+  "demandScore": zod.number().describe('0-100 demand signal strength'),
+  "competitionScore": zod.number().describe('0-100 competition level (lower = better opportunity)'),
+  "searchVolumeEstimate": zod.number().describe('Estimated monthly searches'),
+  "audienceSizeEstimate": zod.number().describe('Estimated audience size'),
   "sources": zod.array(zod.object({
   "url": zod.string(),
   "platform": zod.enum(['reddit', 'twitter', 'product_hunt', 'google_trends', 'web']),
@@ -254,26 +254,26 @@ export const SaveIdeaResponse = zod.object({
   "snippet": zod.string().optional(),
   "engagement": zod.number().nullish()
 })),
-  "competitor_startups": zod.array(zod.object({
+  "competitorStartups": zod.array(zod.object({
   "name": zod.string(),
   "url": zod.string(),
   "status": zod.enum(['active', 'dead', 'unknown']),
   "description": zod.string().nullish()
 })),
-  "has_competitors": zod.boolean(),
+  "hasCompetitors": zod.boolean(),
   "tags": zod.array(zod.string()),
-  "idea_date": zod.string().describe('YYYY-MM-DD date this idea belongs to'),
-  "signal_count": zod.number().describe('Number of raw signals merged into this idea'),
-  "revenue_potential": zod.string().nullable().describe('Estimated revenue potential (e.g. \"$5K-50K MRR\")'),
-  "build_time": zod.string().nullable().describe('Estimated build time (e.g. \"4-6 weeks MVP\")'),
-  "target_customer": zod.string().nullable().describe('Ideal first customer description'),
-  "build_angle": zod.string().nullable().describe('Concrete approach to building this idea'),
-  "is_saved": zod.boolean().describe('Whether this idea is saved to dashboard'),
-  "saved_idea_id": zod.number().nullable().describe('Dashboard saved idea ID if saved'),
-  "created_at": zod.string()
-}),
-  "created_at": zod.string(),
-  "updated_at": zod.string()
+  "ideaDate": zod.string().describe('YYYY-MM-DD date this idea belongs to'),
+  "signalCount": zod.number().describe('Number of raw signals merged into this idea'),
+  "revenuePotential": zod.string().nullable().describe('Estimated revenue potential (e.g. \"$5K-50K MRR\")'),
+  "buildTime": zod.string().nullable().describe('Estimated build time (e.g. \"4-6 weeks MVP\")'),
+  "targetCustomer": zod.string().nullable().describe('Ideal first customer description'),
+  "buildAngle": zod.string().nullable().describe('Concrete approach to building this idea'),
+  "isSaved": zod.boolean().describe('Whether this idea is saved to dashboard'),
+  "savedIdeaId": zod.number().nullable().describe('Dashboard saved idea ID if saved'),
+  "createdAt": zod.string()
+}),zod.null()]),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string()
 })
 
 
@@ -296,19 +296,19 @@ export const UpdateSavedIdeaBody = zod.object({
 
 export const UpdateSavedIdeaResponse = zod.object({
   "id": zod.number(),
-  "idea_id": zod.number(),
+  "ideaId": zod.number(),
   "notes": zod.string().nullable(),
-  "progress_status": zod.enum(['exploring', 'validating', 'building', 'launched', 'dropped']),
+  "progressStatus": zod.enum(['exploring', 'validating', 'building', 'launched', 'dropped']),
   "priority": zod.number().describe('1-5'),
-  "idea": zod.object({
+  "idea": zod.union([zod.object({
   "id": zod.number(),
   "title": zod.string(),
   "problem": zod.string(),
   "solution": zod.string(),
-  "demand_score": zod.number().describe('0-100 demand signal strength'),
-  "competition_score": zod.number().describe('0-100 competition level (lower = better opportunity)'),
-  "search_volume_estimate": zod.number().describe('Estimated monthly searches'),
-  "audience_size_estimate": zod.number().describe('Estimated audience size'),
+  "demandScore": zod.number().describe('0-100 demand signal strength'),
+  "competitionScore": zod.number().describe('0-100 competition level (lower = better opportunity)'),
+  "searchVolumeEstimate": zod.number().describe('Estimated monthly searches'),
+  "audienceSizeEstimate": zod.number().describe('Estimated audience size'),
   "sources": zod.array(zod.object({
   "url": zod.string(),
   "platform": zod.enum(['reddit', 'twitter', 'product_hunt', 'google_trends', 'web']),
@@ -316,26 +316,26 @@ export const UpdateSavedIdeaResponse = zod.object({
   "snippet": zod.string().optional(),
   "engagement": zod.number().nullish()
 })),
-  "competitor_startups": zod.array(zod.object({
+  "competitorStartups": zod.array(zod.object({
   "name": zod.string(),
   "url": zod.string(),
   "status": zod.enum(['active', 'dead', 'unknown']),
   "description": zod.string().nullish()
 })),
-  "has_competitors": zod.boolean(),
+  "hasCompetitors": zod.boolean(),
   "tags": zod.array(zod.string()),
-  "idea_date": zod.string().describe('YYYY-MM-DD date this idea belongs to'),
-  "signal_count": zod.number().describe('Number of raw signals merged into this idea'),
-  "revenue_potential": zod.string().nullable().describe('Estimated revenue potential (e.g. \"$5K-50K MRR\")'),
-  "build_time": zod.string().nullable().describe('Estimated build time (e.g. \"4-6 weeks MVP\")'),
-  "target_customer": zod.string().nullable().describe('Ideal first customer description'),
-  "build_angle": zod.string().nullable().describe('Concrete approach to building this idea'),
-  "is_saved": zod.boolean().describe('Whether this idea is saved to dashboard'),
-  "saved_idea_id": zod.number().nullable().describe('Dashboard saved idea ID if saved'),
-  "created_at": zod.string()
-}),
-  "created_at": zod.string(),
-  "updated_at": zod.string()
+  "ideaDate": zod.string().describe('YYYY-MM-DD date this idea belongs to'),
+  "signalCount": zod.number().describe('Number of raw signals merged into this idea'),
+  "revenuePotential": zod.string().nullable().describe('Estimated revenue potential (e.g. \"$5K-50K MRR\")'),
+  "buildTime": zod.string().nullable().describe('Estimated build time (e.g. \"4-6 weeks MVP\")'),
+  "targetCustomer": zod.string().nullable().describe('Ideal first customer description'),
+  "buildAngle": zod.string().nullable().describe('Concrete approach to building this idea'),
+  "isSaved": zod.boolean().describe('Whether this idea is saved to dashboard'),
+  "savedIdeaId": zod.number().nullable().describe('Dashboard saved idea ID if saved'),
+  "createdAt": zod.string()
+}),zod.null()]),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string()
 })
 
 
@@ -355,11 +355,11 @@ export const DeleteSavedIdeaResponse = zod.void()
 export const TriggerScrapeResponse = zod.object({
   "id": zod.number(),
   "status": zod.enum(['running', 'completed', 'failed']),
-  "started_at": zod.string(),
-  "completed_at": zod.string().nullable(),
-  "ideas_found": zod.number().nullable(),
-  "signals_collected": zod.number().nullable(),
-  "error_message": zod.string().nullable()
+  "startedAt": zod.string(),
+  "completedAt": zod.string().nullable(),
+  "ideasFound": zod.number().nullable(),
+  "signalsCollected": zod.number().nullable(),
+  "errorMessage": zod.string().nullable()
 })
 
 
@@ -376,11 +376,11 @@ export const ListScrapeJobsResponse = zod.object({
   "jobs": zod.array(zod.object({
   "id": zod.number(),
   "status": zod.enum(['running', 'completed', 'failed']),
-  "started_at": zod.string(),
-  "completed_at": zod.string().nullable(),
-  "ideas_found": zod.number().nullable(),
-  "signals_collected": zod.number().nullable(),
-  "error_message": zod.string().nullable()
+  "startedAt": zod.string(),
+  "completedAt": zod.string().nullable(),
+  "ideasFound": zod.number().nullable(),
+  "signalsCollected": zod.number().nullable(),
+  "errorMessage": zod.string().nullable()
 }))
 })
 

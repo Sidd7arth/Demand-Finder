@@ -3,6 +3,12 @@ modules = ["nodejs-24", "postgresql-16"]
 [deployment]
 router = "application"
 deploymentTarget = "autoscale"
+build = "pnpm install --frozen-lockfile && pnpm run build"
+run = "NODE_ENV=production pnpm start"
+
+[[ports]]
+localPort = 5000
+externalPort = 80
 
 [deployment.postBuild]
 args = ["pnpm", "store", "prune"]

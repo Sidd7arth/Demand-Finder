@@ -10,13 +10,13 @@ import type { StartupIdea } from './startupIdea';
 
 export interface SavedIdea {
   id: number;
-  idea_id: number;
+  ideaId: number;
   /** @nullable */
   notes: string | null;
-  progress_status: SavedIdeaProgressStatus;
+  progressStatus: SavedIdeaProgressStatus;
   /** 1-5 */
   priority: number;
-  idea: StartupIdea;
-  created_at: string;
-  updated_at: string;
+  idea: StartupIdea | null;
+  createdAt: string;
+  updatedAt: string;
 }

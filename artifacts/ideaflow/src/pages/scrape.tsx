@@ -56,7 +56,7 @@ export default function ScrapePage() {
 
   const handleTrigger = async () => {
     try {
-      await triggerScrape({});
+      await triggerScrape();
       toast({ title: "Scrape started", description: "This will take 2–4 minutes. Jobs refresh every 10s." });
       qc.invalidateQueries({ queryKey: getListScrapeJobsQueryKey({ limit: 20 }) });
     } catch {

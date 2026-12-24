@@ -1,43 +1,13 @@
 import { cn } from "@/lib/utils";
 import { ScoreBar } from "./score-bar";
-import { useSaveIdea, useDeleteSavedIdea } from "@workspace/api-client-react";
+import { useSaveIdea, useDeleteSavedIdea, type StartupIdea } from "@workspace/api-client-react";
 import { getListSavedIdeasQueryKey, getGetTodayIdeasQueryKey, getListIdeasQueryKey } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
 
-interface Source {
-  url: string;
-  platform: string;
-  title: string;
-  snippet?: string;
-  engagement: number;
-}
-
-interface Idea {
-  id: number;
-  title: string;
-  problem: string;
-  solution: string;
-  demandScore: number;
-  competitionScore: number;
-  searchVolumeEstimate: number;
-  audienceSizeEstimate: number;
-  hasCompetitors: boolean;
-  tags: string[];
-  ideaDate: string;
-  signalCount: number;
-  sources: Source[];
-  revenuePotential?: string | null;
-  buildTime?: string | null;
-  targetCustomer?: string | null;
-  buildAngle?: string | null;
-  isSaved: boolean;
-  savedIdeaId: number | null;
-}
-
 interface IdeaCardProps {
-  idea: Idea;
+  idea: StartupIdea;
   rank?: number;
   showDate?: boolean;
 }
@@ -105,7 +75,7 @@ export default function IdeaCard({ idea, rank, showDate = false }: IdeaCardProps
     e.stopPropagation();
     try {
       if (idea.isSaved && idea.savedIdeaId) {
-        await deleteIdea({ params: { id: idea.savedIdeaId } });
+        await deleteIdea({ id: idea.savedIdeaId });
         toast({ title: "Removed from dashboard" });
       } else {
         await saveIdea({ data: { idea_id: idea.id } });
@@ -214,7 +184,7 @@ export default function IdeaCard({ idea, rank, showDate = false }: IdeaCardProps
               title={src.title}
             >
               {PLATFORM_LABELS[src.platform] ?? src.platform}
-              {src.engagement > 0 && (
+              {src.engagement != null && src.engagement > 0 && (
                 <span className="text-primary/70 font-bold">+{formatNumber(src.engagement)}</span>
               )}
             </a>
