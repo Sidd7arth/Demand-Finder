@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import Layout from "@/components/layout";
 import { ScoreBar } from "@/components/score-bar";
 import { TagPill } from "@/components/idea-card";
-import { useListSavedIdeas, useUpdateSavedIdea, useDeleteSavedIdea } from "@workspace/api-client-react";
+import { useListSavedIdeas, useUpdateSavedIdea, useDeleteSavedIdea, type SavedIdea } from "@workspace/api-client-react";
 import { getListSavedIdeasQueryKey, getGetTodayIdeasQueryKey, getListIdeasQueryKey } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
@@ -21,46 +21,18 @@ const STATUS_CONFIG: Record<Status, { color: string; label: string; emoji: strin
   dropped: { color: "text-rose-400 border-rose-400/30 bg-rose-400/8", label: "Dropped", emoji: "✕" },
 };
 
-interface IdeaType {
-  id: number;
-  title: string;
-  problem: string;
-  demandScore: number;
-  competitionScore: number;
-  searchVolumeEstimate: number;
-  audienceSizeEstimate: number;
-  hasCompetitors: boolean;
-  ideaDate: string;
-  tags: string[];
-  revenuePotential?: string | null;
-  buildTime?: string | null;
-  targetCustomer?: string | null;
-  buildAngle?: string | null;
-}
-
-interface SavedIdeaType {
-  id: number;
-  ideaId: number;
-  notes: string | null;
-  progressStatus: string;
-  priority: number;
-  createdAt: string;
-  updatedAt: string;
-  idea: IdeaType | null;
-}
-
 function formatNumber(n: number): string {
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
   if (n >= 1_000) return `${(n / 1_000).toFixed(0)}K`;
   return n.toString();
 }
 
-function SavedIdeaRow({ saved }: { saved: SavedIdeaType }) {
+function SavedIdeaRow({ saved }: { saved: SavedIdea }) {
   const { toast } = useToast();
   const qc = useQueryClient();
   const [notes, setNotes] = useState(saved.notes ?? "");
   const [editingNotes, setEditingNotes] = useState(false);
-  const [localStatus, setLocalStatus] = useState<Status>((saved.progressStatus as Status) ?? "exploring");
+  const [localStatus, setLocalStatus] = useState<Status>(saved.progressStatus);
 
   const { mutateAsync: updateSaved, isPending: isUpdating } = useUpdateSavedIdea();
   const { mutateAsync: deleteSaved, isPending: isDeleting } = useDeleteSavedIdea();
@@ -74,7 +46,7 @@ function SavedIdeaRow({ saved }: { saved: SavedIdeaType }) {
   const handleStatusChange = async (status: Status) => {
     setLocalStatus(status);
     try {
-      await updateSaved({ params: { id: saved.id }, data: { progress_status: status } });
+      await updateSaved({ id: saved.id, data: { progress_status: status } });
       invalidateAll();
     } catch {
       toast({ title: "Update failed", variant: "destructive" });
@@ -84,7 +56,7 @@ function SavedIdeaRow({ saved }: { saved: SavedIdeaType }) {
   const handleNotesSave = async () => {
     setEditingNotes(false);
     try {
-      await updateSaved({ params: { id: saved.id }, data: { notes } });
+      await updateSaved({ id: saved.id, data: { notes } });
     } catch {
       toast({ title: "Failed to save notes", variant: "destructive" });
     }
@@ -92,7 +64,7 @@ function SavedIdeaRow({ saved }: { saved: SavedIdeaType }) {
 
   const handleDelete = async () => {
     try {
-      await deleteSaved({ params: { id: saved.id } });
+      await deleteSaved({ id: saved.id });
       toast({ title: "Removed from dashboard" });
       invalidateAll();
     } catch {
@@ -244,12 +216,12 @@ function SavedIdeaRow({ saved }: { saved: SavedIdeaType }) {
 
 export default function DashboardPage() {
   const { data, isLoading } = useListSavedIdeas();
-  const saved = (data?.saved_ideas ?? []) as SavedIdeaType[];
+  const saved = (data?.saved_ideas ?? []);
 
   const grouped = STATUSES.reduce((acc, s) => {
     acc[s] = saved.filter((i) => (i.progressStatus as Status) === s);
     return acc;
-  }, {} as Record<Status, SavedIdeaType[]>);
+  }, {} as Record<Status, SavedIdea[]>);
 
   return (
     <Layout>

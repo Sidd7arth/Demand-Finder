@@ -294,80 +294,80 @@ components:
           type: string
         solution:
           type: string
-        demand_score:
+        demandScore:
           type: integer
           description: 0-100 demand signal strength
-        competition_score:
+        competitionScore:
           type: integer
           description: 0-100 competition level (lower = better opportunity)
-        search_volume_estimate:
+        searchVolumeEstimate:
           type: integer
           description: Estimated monthly searches
-        audience_size_estimate:
+        audienceSizeEstimate:
           type: integer
           description: Estimated audience size
         sources:
           type: array
           items:
             $ref: "#/components/schemas/IdeaSource"
-        competitor_startups:
+        competitorStartups:
           type: array
           items:
             $ref: "#/components/schemas/CompetitorStartup"
-        has_competitors:
+        hasCompetitors:
           type: boolean
         tags:
           type: array
           items:
             type: string
-        idea_date:
+        ideaDate:
           type: string
           description: YYYY-MM-DD date this idea belongs to
-        signal_count:
+        signalCount:
           type: integer
           description: Number of raw signals merged into this idea
-        revenue_potential:
+        revenuePotential:
           type: ["string", "null"]
           description: Estimated revenue potential (e.g. "$5K-50K MRR")
-        build_time:
+        buildTime:
           type: ["string", "null"]
           description: Estimated build time (e.g. "4-6 weeks MVP")
-        target_customer:
+        targetCustomer:
           type: ["string", "null"]
           description: Ideal first customer description
-        build_angle:
+        buildAngle:
           type: ["string", "null"]
           description: Concrete approach to building this idea
-        is_saved:
+        isSaved:
           type: boolean
           description: Whether this idea is saved to dashboard
-        saved_idea_id:
+        savedIdeaId:
           type: ["integer", "null"]
           description: Dashboard saved idea ID if saved
-        created_at:
+        createdAt:
           type: string
       required:
         - id
         - title
         - problem
         - solution
-        - demand_score
-        - competition_score
-        - search_volume_estimate
-        - audience_size_estimate
+        - demandScore
+        - competitionScore
+        - searchVolumeEstimate
+        - audienceSizeEstimate
         - sources
-        - competitor_startups
-        - has_competitors
+        - competitorStartups
+        - hasCompetitors
         - tags
-        - idea_date
-        - signal_count
-        - revenue_potential
-        - build_time
-        - target_customer
-        - build_angle
-        - is_saved
-        - saved_idea_id
-        - created_at
+        - ideaDate
+        - signalCount
+        - revenuePotential
+        - buildTime
+        - targetCustomer
+        - buildAngle
+        - isSaved
+        - savedIdeaId
+        - createdAt
 
     IdeaList:
       type: object
@@ -397,31 +397,33 @@ components:
       properties:
         id:
           type: integer
-        idea_id:
+        ideaId:
           type: integer
         notes:
           type: ["string", "null"]
-        progress_status:
+        progressStatus:
           type: string
           enum: [exploring, validating, building, launched, dropped]
         priority:
           type: integer
           description: 1-5
         idea:
-          $ref: "#/components/schemas/StartupIdea"
-        created_at:
+          anyOf:
+            - $ref: "#/components/schemas/StartupIdea"
+            - type: "null"
+        createdAt:
           type: string
-        updated_at:
+        updatedAt:
           type: string
       required:
         - id
-        - idea_id
+        - ideaId
         - notes
-        - progress_status
+        - progressStatus
         - priority
         - idea
-        - created_at
-        - updated_at
+        - createdAt
+        - updatedAt
 
     SavedIdeaList:
       type: object
@@ -474,24 +476,24 @@ components:
         status:
           type: string
           enum: [running, completed, failed]
-        started_at:
+        startedAt:
           type: string
-        completed_at:
+        completedAt:
           type: ["string", "null"]
-        ideas_found:
+        ideasFound:
           type: ["integer", "null"]
-        signals_collected:
+        signalsCollected:
           type: ["integer", "null"]
-        error_message:
+        errorMessage:
           type: ["string", "null"]
       required:
         - id
         - status
-        - started_at
-        - completed_at
-        - ideas_found
-        - signals_collected
-        - error_message
+        - startedAt
+        - completedAt
+        - ideasFound
+        - signalsCollected
+        - errorMessage
 
     ScrapeJobList:
       type: object

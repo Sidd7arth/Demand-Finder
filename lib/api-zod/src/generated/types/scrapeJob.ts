@@ -10,13 +10,13 @@ import type { ScrapeJobStatus } from './scrapeJobStatus';
 export interface ScrapeJob {
   id: number;
   status: ScrapeJobStatus;
-  started_at: string;
+  startedAt: string;
   /** @nullable */
-  completed_at: string | null;
+  completedAt: string | null;
   /** @nullable */
-  ideas_found: number | null;
+  ideasFound: number | null;
   /** @nullable */
-  signals_collected: number | null;
+  signalsCollected: number | null;
   /** @nullable */
-  error_message: string | null;
+  errorMessage: string | null;
 }

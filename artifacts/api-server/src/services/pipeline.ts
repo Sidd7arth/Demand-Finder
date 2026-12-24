@@ -1,18 +1,36 @@
 import { db } from "@workspace/db";
-import { scrapeJobsTable, startupIdeasTable } from "@workspace/db";
+import { scrapeJobsTable, startupIdeasTable, type ScrapeJob } from "@workspace/db";
 import { eq } from "drizzle-orm";
 import { logger } from "../lib/logger";
 import { collectSignals } from "./scraper";
 import { analyzeSignals } from "./ai-analyzer";
 
-export async function runFullScrape(): Promise<{ jobId: number; ideasFound: number; signalsCollected: number }> {
-  const today = new Date().toISOString().split("T")[0];
+let currentScrape: Promise<ScrapeJob> | undefined;
 
-  const [job] = await db
-    .insert(scrapeJobsTable)
-    .values({ status: "running", startedAt: new Date() })
-    .returning();
+export function startScrape(): Promise<ScrapeJob> {
+  if (!currentScrape) currentScrape = createScrape();
+  return currentScrape;
+}
 
+async function createScrape(): Promise<ScrapeJob> {
+  try {
+    const [job] = await db
+      .insert(scrapeJobsTable)
+      .values({ status: "running", startedAt: new Date() })
+      .returning();
+
+    void processScrape(job)
+      .catch((err) => logger.error({ err, jobId: job.id }, "Scrape pipeline failed"))
+      .finally(() => { currentScrape = undefined; });
+    return job;
+  } catch (error) {
+    currentScrape = undefined;
+    throw error;
+  }
+}
+
+async function processScrape(job: ScrapeJob): Promise<void> {
+  const today = job.startedAt.toISOString().slice(0, 10);
   logger.info({ jobId: job.id, date: today }, "Scrape pipeline started");
 
   try {
@@ -40,9 +58,7 @@ export async function runFullScrape(): Promise<{ jobId: number; ideasFound: numb
       .where(eq(scrapeJobsTable.id, job.id));
 
     logger.info({ jobId: job.id, ideasFound: insertedCount, signals: signals.length }, "Scrape pipeline complete");
-    return { jobId: job.id, ideasFound: insertedCount, signalsCollected: signals.length };
   } catch (err) {
-    logger.error({ err, jobId: job.id }, "Scrape pipeline failed");
     await db
       .update(scrapeJobsTable)
       .set({

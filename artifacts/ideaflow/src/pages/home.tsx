@@ -40,7 +40,7 @@ export default function HomePage() {
 
   const handleScrape = async () => {
     try {
-      await triggerScrape({});
+      await triggerScrape();
       toast({ title: "Scrape started", description: "New ideas appear in ~3 minutes." });
       setTimeout(() => {
         qc.invalidateQueries({ queryKey: getGetTodayIdeasQueryKey() });
@@ -127,17 +127,7 @@ export default function HomePage() {
           {ideas.map((idea, i) => (
             <IdeaCard
               key={idea.id}
-              idea={{
-                ...idea,
-                sources: (idea.sources as { url: string; platform: string; title: string; snippet?: string; engagement: number }[]) ?? [],
-                tags: (idea.tags as string[]) ?? [],
-                revenuePotential: idea.revenuePotential as string | null,
-                buildTime: idea.buildTime as string | null,
-                targetCustomer: idea.targetCustomer as string | null,
-                buildAngle: idea.buildAngle as string | null,
-                isSaved: idea.isSaved ?? false,
-                savedIdeaId: idea.savedIdeaId ?? null,
-              }}
+              idea={idea}
               rank={i + 1}
             />
           ))}

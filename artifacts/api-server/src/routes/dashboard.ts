@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { db, savedIdeasTable, startupIdeasTable } from "@workspace/db";
-import { eq, desc, sql } from "drizzle-orm";
+import { eq, desc, inArray } from "drizzle-orm";
 import { SaveIdeaBody, UpdateSavedIdeaParams, UpdateSavedIdeaBody, DeleteSavedIdeaParams } from "@workspace/api-zod";
 import { logger } from "../lib/logger";
 
@@ -19,7 +19,7 @@ router.get("/dashboard", async (_req, res) => {
     const ideas = await db
       .select()
       .from(startupIdeasTable)
-      .where(sql`${startupIdeasTable.id} = ANY(${ideaIds})`);
+      .where(inArray(startupIdeasTable.id, ideaIds));
 
     const ideasMap = new Map(ideas.map((i) => [i.id, i]));
 

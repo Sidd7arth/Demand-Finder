@@ -49,7 +49,7 @@ export default function IdeaDetailPage({ params }: IdeaDetailPageProps) {
     if (!idea) return;
     try {
       if (idea.isSaved && idea.savedIdeaId) {
-        await deleteIdea({ params: { id: idea.savedIdeaId } });
+        await deleteIdea({ id: idea.savedIdeaId });
         toast({ title: "Removed from dashboard" });
       } else {
         await saveIdea({ data: { idea_id: idea.id } });

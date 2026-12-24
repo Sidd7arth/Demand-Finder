@@ -52,49 +52,49 @@ export interface StartupIdea {
   problem: string;
   solution: string;
   /** 0-100 demand signal strength */
-  demand_score: number;
+  demandScore: number;
   /** 0-100 competition level (lower = better opportunity) */
-  competition_score: number;
+  competitionScore: number;
   /** Estimated monthly searches */
-  search_volume_estimate: number;
+  searchVolumeEstimate: number;
   /** Estimated audience size */
-  audience_size_estimate: number;
+  audienceSizeEstimate: number;
   sources: IdeaSource[];
-  competitor_startups: CompetitorStartup[];
-  has_competitors: boolean;
+  competitorStartups: CompetitorStartup[];
+  hasCompetitors: boolean;
   tags: string[];
   /** YYYY-MM-DD date this idea belongs to */
-  idea_date: string;
+  ideaDate: string;
   /** Number of raw signals merged into this idea */
-  signal_count: number;
+  signalCount: number;
   /**
      * Estimated revenue potential (e.g. "$5K-50K MRR")
      * @nullable
      */
-  revenue_potential: string | null;
+  revenuePotential: string | null;
   /**
      * Estimated build time (e.g. "4-6 weeks MVP")
      * @nullable
      */
-  build_time: string | null;
+  buildTime: string | null;
   /**
      * Ideal first customer description
      * @nullable
      */
-  target_customer: string | null;
+  targetCustomer: string | null;
   /**
      * Concrete approach to building this idea
      * @nullable
      */
-  build_angle: string | null;
+  buildAngle: string | null;
   /** Whether this idea is saved to dashboard */
-  is_saved: boolean;
+  isSaved: boolean;
   /**
      * Dashboard saved idea ID if saved
      * @nullable
      */
-  saved_idea_id: number | null;
-  created_at: string;
+  savedIdeaId: number | null;
+  createdAt: string;
 }
 
 export interface IdeaList {
@@ -119,15 +119,15 @@ export const SavedIdeaProgressStatus = {
 
 export interface SavedIdea {
   id: number;
-  idea_id: number;
+  ideaId: number;
   /** @nullable */
   notes: string | null;
-  progress_status: SavedIdeaProgressStatus;
+  progressStatus: SavedIdeaProgressStatus;
   /** 1-5 */
   priority: number;
-  idea: StartupIdea;
-  created_at: string;
-  updated_at: string;
+  idea: StartupIdea | null;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface SavedIdeaList {
@@ -190,15 +190,15 @@ export const ScrapeJobStatus = {
 export interface ScrapeJob {
   id: number;
   status: ScrapeJobStatus;
-  started_at: string;
+  startedAt: string;
   /** @nullable */
-  completed_at: string | null;
+  completedAt: string | null;
   /** @nullable */
-  ideas_found: number | null;
+  ideasFound: number | null;
   /** @nullable */
-  signals_collected: number | null;
+  signalsCollected: number | null;
   /** @nullable */
-  error_message: string | null;
+  errorMessage: string | null;
 }
 
 export interface ScrapeJobList {
